@@ -168,6 +168,7 @@ if(NOT ANDROID)
     add_subdirectory(tests/mainquit)
     # SELECT GAMERTAG without the account lines, the dashboard questions' YES (src/game/nodash.c).
     add_subdirectory(tests/nodash)
+    add_subdirectory(tests/leadboost)
     add_subdirectory(tests/onlinebrand)
     # The heading font's W and the TAKEDAWN ONLINE heading (src/game/headfont.c).
     add_subdirectory(tests/headfont)

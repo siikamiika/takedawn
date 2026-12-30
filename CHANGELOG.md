@@ -4,6 +4,14 @@ What changed in each release of Takedawn, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Major releases carry
 a codename, a song title from the game's soundtrack.
 
+## Unreleased
+
+### Added
+
+- "No boost for the leader" (settings, Game page), off by default: a player
+  in 1st place of a race cannot boost until someone passes them. Rivals are
+  not affected. North American disc only. See docs/leader-no-boost.md.
+
 ## 0.3.1 "Sing Along Forever"
 
 Saves and settings from 0.3.0 carry over.

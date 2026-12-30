@@ -1196,6 +1196,12 @@
       "kind": "mark",
       "name": "nd_mu",
       "note": "sub_00070CB0 (the memory unit check at boot, flow +0x4F0), after `call sub_000D1660` (the answer): in step 4 (go to the Xbox Dashboard) YES (0) is taken as the other answer (1, back to step 3). src/game/nodash.c."
+    },
+    {
+      "va": "0x001180E9",
+      "kind": "mark",
+      "name": "lb_controls",
+      "note": "sub_00117F90 (a player's pad into the controls byte of the car's physics), at `push 0` where every way of setting the boost bit has joined: ebx the byte (physics + 0x13FC), bit 4 the boost. game.leader_no_boost (RECOMP_GAME_LEADER_NO_BOOST=1; overlay Game page) clears the bit for a player in first place of a race, and the title does what it does when the button is let go. NTSC-U only. src/game/leadboost.c, docs/leader-no-boost.md."
     }
   ]
 }

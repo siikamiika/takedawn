@@ -753,6 +753,7 @@ of the picture.
 | Score board | Original, Smooth | Original, as on the console. Smooth fades the dark plate behind the score together with its text |
 | Rival marker switch | Original, Farther | Original. The marker over a rival is a small arrow far away and the race position (4th) near. Original changes at 35 m, checked twice a second. Farther shows the position from 60 m and the arrow again past 75 m, checked every frame, so it changes earlier and does not flip back and forth |
 | Speed units | mph, km/h | mph, as on the disc. km/h also changes distances to metres. From the next race |
+| No boost for the leader | On, Off | Off. A handicap for races: a player in 1st place cannot boost until someone passes them. Rivals are not affected. In an online race it holds for the players who have it on. North American disc only. [Details](docs/leader-no-boost.md) |
 | 60 fps crash cameras | On, Off | Off. The console drops to 30 in crash and takedown cameras. Needs a fast machine |
 | 60 fps split screen | On, Off | Off. Two-player races at 60 instead of 30. Needs a fast machine; leave it off on a handheld |
 | Music in split screen | On, Off | Off. The console plays no music in split screen. On plays EA GAMES TRAX or your custom music in two-player Race and Road Rage |

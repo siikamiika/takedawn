@@ -4140,6 +4140,11 @@ int main(int argc, char **argv)
         extern void bo3_nodash_start(void);
         bo3_nodash_start();
     }
+    /* game.leader_no_boost (leadboost.c): off as shipped. */
+    {
+        extern void bo3_leadboost_start(void);
+        bo3_leadboost_start();
+    }
     /* BO-352: CREATE GAME and JOIN WITH CODE in the Xbox Live menu (xboxlive.c). */
     {
         extern void bo3_xboxlive_start(void);
