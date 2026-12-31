@@ -62,6 +62,12 @@ BO3_REGION=NTSC-U
 # (no slash in it: the READMEs take it through sed)
 DISC_NAME="the North America (NTSC-U) retail disc or one of the two European (PAL) ones"
 APP_TITLE="Takedawn"; PKG_TAG=""; ID_SUFFIX=""; PKG_REGIONS="NTSC-U PAL PAL-ENSV"
+# TAKEDAWN_REGIONS=NTSC-U: a private build by someone with only that disc (the
+# Dockerfile). Not a release: it has no program for a European disc.
+if [ -n "${TAKEDAWN_REGIONS:-}" ]; then
+    PKG_REGIONS="$TAKEDAWN_REGIONS"
+    [ "$PKG_REGIONS" != NTSC-U ] || DISC_NAME="the North America (NTSC-U) retail disc"
+fi
 export BO3_REGION
 
 # use_region <region>: one program of the package. PROG_REGION (its
@@ -109,9 +115,15 @@ sha256_of() {
 
 # The commit of a checkout as the program prints it (the toolkit's
 # cmake/build_id.cmake): 10 hex digits, "-dirty" when tracked files have
-# changes that are not committed.
+# changes that are not committed. In a copy without git: what its BUILD_COMMIT
+# file says.
 commit_of() {
     local c
+    if [ ! -e "$1/.git" ] && [ -f "$1/BUILD_COMMIT" ]; then
+        read -r c _ < "$1/BUILD_COMMIT"
+        printf '%s' "$c"
+        return
+    fi
     c="$(git -C "$1" rev-parse --short=10 HEAD)"
     if [ -n "$(git -C "$1" status --porcelain --untracked-files=no)" ]; then c="$c-dirty"; fi
     printf '%s' "$c"

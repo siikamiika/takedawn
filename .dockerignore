@@ -1,0 +1,22 @@
+# The build context of ./Dockerfile: sources only, never the game's files.
+.git
+.venv
+Burnout 3*
+iso
+**/*.iso
+**/*.xiso
+**/*.xbe
+build
+build-*
+dist
+bin
+out
+runs
+saves
+src/game/recomp/gen
+src/game/recomp/gen.*
+**/__pycache__
+**/*.log
+tools/release/local.env
+Dockerfile
+.dockerignore

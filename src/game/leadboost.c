@@ -40,19 +40,36 @@ extern ptrdiff_t g_xbox_mem_offset;
 #define LB_CAR_PLACE    0x10D0u         /* int16: the place, sorted twice a second */
 #define LB_CAR_LOCKED   0x11F1u         /* byte: the boost cannot be let go */
 #define LB_CTL_BOOST    4u
+#define LB_CAR_BOOST_MAX 0x11D0u        /* float/uint32: the boost bar's size */
+#define LB_CAR_BOOST_CUR 0x11D4u        /* float/uint32: what is currently in the bar */
 
 static void lb_controls(void)
 {
-    uint32_t car, stage;
+    uint32_t car, stage, mode, racers;
+    int16_t place;
 
-    if (!(LB_M8(g_ebx) & LB_CTL_BOOST) || !recomp_patch_on(LB_KEY, "1", 0))
+    if (!recomp_patch_on(LB_KEY, "1", 0))
         return;
+
     car = LB_M32(g_ebx - LB_PHYS_CTL + LB_PHYS_CAR);
     stage = LB_M32(LB_STAGE);
-    if (!stage || LB_M8(car + LB_CAR_LOCKED))
+    if (!stage)
         return;
-    if (bo3_leader_no_boost(LB_M32(stage + 0x1B8u), LB_M16(car + LB_CAR_PLACE), LB_M32(LB_RACERS)))
+
+    mode = LB_M32(stage + 0x1B8u);
+    place = LB_M16(car + LB_CAR_PLACE);
+    racers = LB_M32(LB_RACERS);
+
+    /* Leader: clear boost button bit (unless boost release is locked) */
+    if ((LB_M8(g_ebx) & LB_CTL_BOOST) && !LB_M8(car + LB_CAR_LOCKED) &&
+        bo3_leader_no_boost(mode, place, racers)) {
         LB_M8(g_ebx) &= (uint8_t)~LB_CTL_BOOST;
+    }
+
+    /* Laggard: keep boost bar filled to max capacity */
+    if (bo3_laggard_boost(mode, place, racers)) {
+        LB_M32(car + LB_CAR_BOOST_CUR) = LB_M32(car + LB_CAR_BOOST_MAX);
+    }
 }
 
 void bo3_leadboost_start(void)

@@ -21,4 +21,11 @@ static inline int bo3_leader_no_boost(uint32_t mode, int place, uint32_t racers)
             mode == LB_MODE_RACE_2P || mode == LB_MODE_RACE_ONLINE);
 }
 
+static inline int bo3_laggard_boost(uint32_t mode, int place, uint32_t racers)
+{
+    return place == racers && racers > 1 &&
+           (mode == LB_MODE_RACE || mode == LB_MODE_RACE_TOUR ||
+            mode == LB_MODE_RACE_2P || mode == LB_MODE_RACE_ONLINE);
+}
+
 #endif
