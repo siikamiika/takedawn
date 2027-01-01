@@ -185,6 +185,8 @@ static void cu_controls(void)
         CU_M8(g_ebx) &= (uint8_t)~CU_CTL_BOOST;
     else if (role == CU_LAST)
         CU_M32(car + CU_CAR_BAR) = CU_M32(car + CU_CAR_BAR_SIZE);
+    else if (role == CU_BEHIND)
+        CU_M32(car + CU_CAR_BAR) = CU_M32(car + CU_CAR_BAR_SIZE);
 }
 
 /* sub_000A3AA0, the game record into the race's settings: every copy runs it

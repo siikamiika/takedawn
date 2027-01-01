@@ -30,7 +30,7 @@ typedef struct {
 
 #define CU_SILENT_MS    5000u
 
-enum { CU_NONE = 0, CU_LEADER, CU_LAST };
+enum { CU_NONE = 0, CU_LEADER, CU_LAST, CU_BEHIND };
 
 /* A car that is out (its player left the game, it was eliminated) keeps its
  * number and its place in the title's list. One whose player's copy died does
@@ -57,7 +57,11 @@ static inline int bo3_catchup_role(const cu_car *cars, int n, int me)
     }
     if (!ahead && behind)
         return CU_LEADER;
-    return ahead && !behind ? CU_LAST : CU_NONE;
+    if (ahead && !behind)
+        return CU_LAST;
+    if (ahead && behind && cars[me].place > (n / 2))
+        return CU_BEHIND;
+    return CU_NONE;
 }
 
 /* An online game's PARAMS: nine numbers, each followed by a comma. The title
