@@ -29,6 +29,7 @@ typedef struct {
     int voting;          /* a track vote runs in this lobby (vote.c) */
     const char *code;    /* game code ("" or NULL = public) */
     const char *unreach; /* a peer's name whose link will not come up; NULL = none */
+    int catchup;         /* the game has the catch-up boost, and it is this line's turn to say so */
     int coming;          /* players of the last race still on their way back (stay together) */
     unsigned port;       /* this copy's race port (1000 + the port offset) */
     int kick_why;        /* why we were kicked (BO3_STATUS_KICK_*), 0 = not kicked */

@@ -8,9 +8,12 @@ a codename, a song title from the game's soundtrack.
 
 ### Added
 
-- "No boost for the leader" (settings, Game page), off by default: a player
-  in 1st place of a race cannot boost until someone passes them. Rivals are
-  not affected. North American disc only. See docs/leader-no-boost.md.
+- "Catch-up boost" (settings, Game page), off by default: in a race the player
+  who leads cannot boost until someone passes them, and the boost of the player
+  who is last never runs out. Rivals are not affected. Online the host decides
+  for everyone, under Options in the game lobby; Quick Play games never have
+  it. Everyone in the game needs a build that has it. North American disc only.
+  See docs/catchup-boost.md.
 
 ## 0.3.1 "Sing Along Forever"
 

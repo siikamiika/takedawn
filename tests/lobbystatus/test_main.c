@@ -88,6 +88,23 @@ int main(void)
     bo3_status_line(&in, m, sizeof m);
     CHECK(strcmp(m, "CODE K7MXP - CAN'T REACH ABCDEFGHIJKLMNO - OPEN UDP PORT 31000") == 0 && strlen(m) <= 63);
 
+    /* the catch-up boost's turn: instead of the waiting, never of a problem or the start */
+    base(&in);
+    in.host = 1;
+    in.players = 1;
+    in.ready[0] = 3;
+    in.code = "K7MXP";
+    in.catchup = 1;
+    bo3_status_line(&in, m, sizeof m);
+    CHECK(strcmp(m, "CODE K7MXP - CATCH-UP BOOST IS ON") == 0);
+    in.unreach = "MAC1";
+    bo3_status_line(&in, m, sizeof m);
+    CHECK(strstr(m, "CAN'T REACH MAC1") != NULL);
+    in.unreach = NULL;
+    in.countdown = 5;
+    bo3_status_line(&in, m, sizeof m);
+    CHECK(strcmp(m, "CODE K7MXP - STARTING IN 5 S") == 0);
+
     /* the kick reasons (step 5c) */
     bo3_status_kick_line(BO3_STATUS_KICK_NOLINK, 0, 31000, m, sizeof m);
     CHECK(strcmp(m, "REMOVED: COULD NOT CONNECT TO THE HOST") == 0);

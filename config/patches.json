@@ -1200,8 +1200,44 @@
     {
       "va": "0x001180E9",
       "kind": "mark",
-      "name": "lb_controls",
-      "note": "sub_00117F90 (a player's pad into the controls byte of the car's physics), at `push 0` where every way of setting the boost bit has joined: ebx the byte (physics + 0x13FC), bit 4 the boost. game.leader_no_boost (RECOMP_GAME_LEADER_NO_BOOST=1; overlay Game page) clears the bit for a player in first place of a race, and the title does what it does when the button is let go. NTSC-U only. src/game/leadboost.c, docs/leader-no-boost.md."
+      "name": "cu_controls",
+      "note": "sub_00117F90 (a player's pad into the controls byte of the car's physics), at `push 0` where every way of setting the boost bit has joined: ebx the byte (physics + 0x13FC), bit 4 the boost. The catch-up boost (game.catchup_boost, RECOMP_GAME_CATCHUP_BOOST=1; online the host's rule) clears the bit for a player who leads a race, and the title does what it does when the button is let go; it fills the boost bar of the last one. NTSC-U only. src/game/catchup.c, docs/catchup-boost.md."
+    },
+    {
+      "va": "0x00102997",
+      "kind": "mark",
+      "name": "cu_heard",
+      "note": "sub_00102810 (a car's state from another player's copy is applied), where every path has joined: ebx the player's object, its car at +0x6F0. A copy that dies in a race keeps its link and its car in the title's eyes; the catch-up boost leaves a car out that was not heard of for 5 s. NTSC-U only. src/game/catchup.c, docs/catchup-boost.md."
+    },
+    {
+      "va": "0x000A3AB4",
+      "kind": "mark",
+      "name": "cu_race",
+      "note": "sub_000A3AA0 (the online game's record into the race's mode, track and laps, on every copy at the race start), after the record was read: the catch-up boost's rule is taken from the record's PARAMS there. NTSC-U only. src/game/catchup.c, docs/catchup-boost.md."
+    },
+    {
+      "va": "0x001BAB65",
+      "kind": "mark",
+      "name": "cu_create",
+      "note": "sub_001BAAF0 (gcre, the host makes a game), before its nine PARAMS numbers are written as text by sub_001B8E80: [esp] is their address. The title leaves the ninth 0 and never uses it; the catch-up boost's rule goes there. NTSC-U only. src/game/catchup.c, docs/catchup-boost.md."
+    },
+    {
+      "va": "0x001BC4F5",
+      "kind": "mark",
+      "name": "cu_update",
+      "note": "sub_001BC480 (gset with PARAMS, the host changes its game): as cu_create. NTSC-U only. src/game/catchup.c, docs/catchup-boost.md."
+    },
+    {
+      "va": "0x000A0111",
+      "kind": "mark",
+      "name": "cu_menu",
+      "note": "sub_0009FE30 (the game lobby's Options menu, Y), at the store of the last row's count: esi the lobby screen, its rows at +0x1288, their actions at +0x12C0, the count at +0x12DC and in dl. The host's menu gets the catch-up boost row. NTSC-U only. src/game/catchup.c, docs/catchup-boost.md."
+    },
+    {
+      "va": "0x000A0899",
+      "kind": "mark",
+      "name": "cu_menu_press",
+      "note": "sub_000A07F0 (A in that menu), ebx the row's action: 0 to 6 are the title's, it ignores any other, and 7 is the catch-up boost's. NTSC-U only. src/game/catchup.c, docs/catchup-boost.md."
     }
   ]
 }

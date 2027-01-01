@@ -51,6 +51,10 @@ static void status_text(const bo3_status_in *in, char *out, size_t n)
         snprintf(out, n, bo3_statustext(in->lang, BO3_TXT_CANT_REACH), in->unreach, in->port);
         return;
     }
+    if (in->catchup) {
+        snprintf(out, n, "%s", bo3_statustext(in->lang, BO3_TXT_CATCHUP));
+        return;
+    }
     /* stay together: the game waits for the slower players of the race */
     if (in->coming > 0) {
         snprintf(out, n, bo3_statustext(in->lang, BO3_TXT_WAIT_RACERS), in->coming);

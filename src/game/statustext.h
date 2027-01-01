@@ -30,6 +30,7 @@ enum {
     BO3_TXT_REACT_ONE_MORE, /* "ONE MORE?" */
     BO3_TXT_REACT_TAKEDOWN, /* "NICE TAKEDOWN!" */
     BO3_TXT_VOTE,           /* "VOTE FOR THE NEXT TRACK": the vote box's heading */
+    BO3_TXT_CATCHUP,        /* "CATCH-UP BOOST IS ON": the lobby line, in turn with the status */
     BO3_TXT_VOTING,         /* "VOTING ON THE NEXT TRACK": the lobby line during a vote */
     BO3_TXT_RETURNING,      /* "RETURNING TO THE LOBBY..." */
     /* BO-365: the Quick Match page's line while it waits for a race (racewait.c) */

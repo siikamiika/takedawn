@@ -69,6 +69,11 @@ PLAYERS 2/6, the players still picking a car, HOST: PRESS START WHEN READY or
 STARTING IN 20 S. A player who is removed is told why, for example REMOVED:
 COULD NOT CONNECT TO THE HOST.
 
+The host of a CREATE GAME game can switch the catch-up boost under Options (Y):
+the player who leads cannot boost, the last one's boost never runs out. It
+counts for everyone in the game, and the top line says so while it is on. See
+[catchup-boost.md](catchup-boost.md).
+
 ### Waiting for a race
 
 If every game is already racing, QUICK PLAY waits for
@@ -213,7 +218,9 @@ connection (the title's own parser is not fed what it could not have sent):
 - an online name is 1 to 15 printable ASCII characters, no `=`; a game's name
   1 to 32, a password up to 31;
 - `PARAMS`, `USERPARAMS`, `CUSTFLAGS` are lists of decimal 32-bit integers
-  (the car and track numbers inside are not checked against the game's tables);
+  (the car and track numbers inside are not checked against the game's tables;
+  the ninth number of `PARAMS`, which the title leaves 0, is Takedawn's catch-up
+  boost, docs/catchup-boost.md);
   `SYSFLAGS` one such number; the player limits 2 to 8;
 - an address is four decimal numbers. The player's own address (`ADDR`, and the
   one inside its XUID) is believed when it is the connection's own, a private or

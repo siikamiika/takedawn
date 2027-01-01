@@ -111,6 +111,8 @@
  *                                lobby takes a press: a change just before the start
  *                                (TAKEDAWN_ONLINEBOT_RETRACK_RACES=K: only before the
  *                                first K races)
+ *   TAKEDAWN_ONLINEBOT_CATCHUP   host: 1: once, before the first start: Y (Options)
+ *                                and A on the menu's catch-up boost row (catchup.c)
  *   TAKEDAWN_ONLINEBOT_PAGE_HOLD  s the bot leaves the online page as it is
  *                                each time it comes back to it (tests: the
  *                                page's message read in a frame; default 0)
@@ -152,6 +154,7 @@
 #include "race_module.h"
 #include "online.h"
 #include "quickplay.h"
+#include "catchup.h"                /* CU_MENU_ACT */
 #include "racewait.h"
 #include "vote.h"
 #include "xboxlive.h"
@@ -431,6 +434,7 @@ static int s_vote_row = -1;
  * as soon as the lobby takes a press again: "start right after changing the settings". */
 static int s_retrack, s_retrack_row = 2, s_retrack_phase, s_retrack_rights, s_retrack_race = -1;
 static int s_retrack_fast, s_retrack_races;   /* RETRACK_RACES: only before the first K races (0: all) */
+static int s_catchup;                         /* TAKEDAWN_ONLINEBOT_CATCHUP: 1 to do, 2 in the menu, 0 done */
 static unsigned s_vote_round;
 static int s_quick_waited;                    /* QUICK PLAY's own delay is over */
 static unsigned s_alone_ms;                   /* how long a QUICK PLAY host waits alone */
@@ -852,23 +856,36 @@ static void ob_lobby(void)
     if (!s_lobby_since)
         s_lobby_since = s_now;
     ob_after_race();
-    if (s_retrack_phase == 1 && s_v.lobby && s_v.lstate != 0x01 && s_v.lstate != 0x09 && !s_v.popup) {
+    if ((s_retrack_phase == 1 || s_catchup == 2) && s_v.lobby && s_v.lstate != 0x01 && s_v.lstate != 0x09 && !s_v.popup) {
         /* the Options menu (Y): its rows' actions at +0x12C0, the cursor +0x1284;
-         * action 2 is the game's options (0xA0952 -> the mode page, exit 0x23) */
+         * action 2 is the game's options (0xA0952 -> the mode page, exit 0x23),
+         * CU_MENU_ACT the catch-up boost */
         uint32_t scr = s_v.page, n = MEM16(scr + 0x1286u), cur = MEM16(scr + 0x1284u), r, want = 0xFFFFu;
         char st[48];
         for (r = 0; r < n && r < 8; r++)
-            if (MEM32(scr + 0x12C0u + 4u * r) == 2u)
+            if (MEM32(scr + 0x12C0u + 4u * r) == (s_catchup == 2 ? CU_MENU_ACT : 2u))
                 want = r;
         if (want == 0xFFFFu) {
-            OB_LOG("game %d: retrack: the menu (lobby state %02X) has no game options row (%u rows): left", s_game,
-                   s_v.lstate, n);
+            OB_LOG("game %d: retrack: the menu (lobby state %02X) has no %s row (%u rows): left", s_game,
+                   s_v.lstate, s_catchup == 2 ? "catch-up boost" : "game options", n);
+            if (s_catchup == 2) {
+                s_catchup = 0;
+                return;
+            }
             s_retrack_phase = 0;
             s_retrack_race = s_race_n;
         } else if (cur != want) {
             snprintf(st, sizeof st, "retrack: menu %u to %u", cur, want);
             if (ob_step(st))
                 ob_press(cur < want ? "down" : "up", 150, 1500, "to the game options row");
+            return;
+        } else if (s_catchup == 2) {
+            if (ob_step("catch-up boost: A")) {
+                OB_LOG("game %d: catch-up boost: A on row %u of %u", s_game, cur + 1, n);
+                s_catchup = 0;
+                s_gate_since = 0;
+                ob_press("a", 300, 6000, "the catch-up boost row");
+            }
             return;
         } else {
             if (ob_step("retrack: menu game options")) {
@@ -946,6 +963,13 @@ static void ob_lobby(void)
         if (own_start && ob_gate(want, why, sizeof why)) {
             if (!s_gate_since)
                 s_gate_since = s_now;
+            if (s_catchup == 1 && s_now - s_gate_since >= 2000) {
+                if (ob_step("catch-up boost: options")) {
+                    s_catchup = 2;
+                    ob_press("y", 300, 4000, "Options");
+                }
+                return;
+            }
             if (s_retrack && s_retrack_race != s_race_n && (!s_retrack_races || s_race_n < s_retrack_races) &&
                 !s_retrack_phase && s_now - s_gate_since >= 2000) {
                 if (ob_step("retrack: options")) {
@@ -1759,6 +1783,8 @@ void bo3_onlinebot_start(void)
         s_page_hold_s = (unsigned)atoi(e);
     if ((e = getenv("TAKEDAWN_ONLINEBOT_PICK_WAIT")) && atoi(e) > 0)
         s_pick_wait_s = (unsigned)atoi(e);
+    if ((e = getenv("TAKEDAWN_ONLINEBOT_CATCHUP")) && atoi(e) > 0)
+        s_catchup = 1;
     if ((e = getenv("TAKEDAWN_ONLINEBOT_RETRACK")) && atoi(e) > 0)
         s_retrack = atoi(e);
     if ((e = getenv("TAKEDAWN_ONLINEBOT_RETRACK_ROW")) && atoi(e) >= 0)

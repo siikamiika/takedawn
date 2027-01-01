@@ -364,6 +364,12 @@ static int qp_ok_va(uint32_t va) { return va >= 0x10000u && va < 0x04000000u; }
 int bo3_quickplay_armed(void) { return s_armed; }
 int bo3_quickplay_host_game(void) { return s_host_game; }
 
+void bo3_quickplay_making(int *again, int *quick)
+{
+    *again = s_creating && s_stay;
+    *quick = s_creating && (!s_stay || s_stay_qp);
+}
+
 void bo3_quickplay_begin_join(void)
 {
     bo3_quickplay_begin();

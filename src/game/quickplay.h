@@ -185,6 +185,10 @@ void bo3_quickplay_stay_create(const char *name, const uint32_t *req, int qp_gam
  * says how the race stands, racewait.h rw_stay; 0 = only the wait_ms deadline) */
 void bo3_quickplay_stay_join(const char *name, int ident, unsigned long long wait_ms);
 int bo3_quickplay_host_game(void);
+/* while the game is being made (its gcre goes out before
+ * bo3_quickplay_host_game says so): *again the last race's game made again,
+ * *quick a QUICK PLAY game (catchup.c) */
+void bo3_quickplay_making(int *again, int *quick);
 /* the page manager's exit event to the current state (the code a page's exit leaves) */
 int bo3_quickplay_exit_event(uint32_t code);
 

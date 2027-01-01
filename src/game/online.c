@@ -50,6 +50,7 @@
 #include "linkstate.h"
 #include "unreach.h"
 #include "lobbystatus.h"
+#include "catchup.h"                /* the host's catch-up boost rule */
 #include "xboxlive.h"               /* CREATE GAME: a public game with a code */
 #include "languages.h"
 
@@ -1464,6 +1465,8 @@ static void status_tick(uint32_t scr)
     in.port = 1000u + xnet_hle_port_offset();
     in.lang = status_lang();
     in.coming = bo3_stay_coming();
+    /* the host's rule, 3 s in every 9: with a code in front the line has no room for both */
+    in.catchup = bo3_catchup_lobby_on() && mono_ms() / 3000u % 3u == 2u;
     np = MEM32(BO3_VA(0x005729A8u, 0x00572CB8u, 0x00572D58u));
     for (k = 1; k < in.players && k < 8; k++) {
         P = k < (int)np ? MEM32(BO3_VA(0x00572988u, 0x00572C98u, 0x00572D38u) + 4u * (uint32_t)k) : 0;
